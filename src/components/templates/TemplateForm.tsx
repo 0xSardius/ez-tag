@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { UserSearch } from "./UserSearch";
 import type { Template } from "@/types";
 
 interface TemplateFormProps {
@@ -93,6 +94,25 @@ function FormContent({ template, onSubmit, onCancel, isSubmitting }: FormContent
             placeholder="e.g., Alpha Group, Collaborators"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            disabled={isSubmitting}
+          />
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label className="text-sm font-medium">
+              Add Users
+            </label>
+          </div>
+          <UserSearch
+            onSelect={(username) => {
+              const currentUsernames = parseUsernames(usernamesText);
+              if (!currentUsernames.includes(username)) {
+                setUsernamesText((prev) =>
+                  prev ? `${prev}\n@${username}` : `@${username}`
+                );
+              }
+            }}
             disabled={isSubmitting}
           />
         </div>

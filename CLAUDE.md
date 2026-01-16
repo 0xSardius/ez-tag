@@ -14,7 +14,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 EZ Tag is a Farcaster miniapp for batch-tagging users with reusable templates.
 
-**Stack:** Next.js 16 (App Router), React 19, Tailwind CSS 4, Drizzle ORM, Neon Postgres, Farcaster Frame SDK, shadcn/ui
+**Stack:** Next.js 16 (App Router), React 19, Tailwind CSS 4, Drizzle ORM, Neon Postgres, Farcaster Frame SDK, shadcn/ui, Neynar API
+
+### Core Feature
+
+Users can select templates containing lists of usernames and compose a cast tagging all those users. The app batches mentions (max 10 per cast) and opens the Farcaster cast composer via `sdk.actions.composeCast()`.
 
 ### Key Directories
 
@@ -39,6 +43,12 @@ The app uses `@farcaster/frame-sdk` for MiniKit functionality:
 - `FarcasterProvider` initializes SDK and handles auth
 - `sdk.actions.ready()` signals app is loaded
 - `sdk.actions.composeCast()` opens cast composer (used in tagging flow)
+
+### Neynar API
+
+Used for searching Farcaster users when adding to templates:
+- User search endpoint for finding users by username/display name
+- Requires `NEYNAR_API_KEY` environment variable
 
 ### Path Alias
 
